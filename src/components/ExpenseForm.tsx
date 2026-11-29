@@ -63,13 +63,13 @@ export default function ExpenseForm({ people, initial, onSave, onCancel }: {
             </label>
           ))}
         </div>
-        {payerIds.length > 1 && diff(sum(payerLines), total) && <p className="text-amber-600 text-sm">Payer amounts total {sum(payerLines)} ≠ {total}</p>}
+        {payerIds.length > 1 && diff(sum(payerLines), total) && <p className="neg text-sm">Payer amounts total {sum(payerLines)} ≠ {total}</p>}
       </div>
 
       <div>
         <div className="flex items-center gap-3"><b className="text-sm">Split between</b>
-          <button className="text-blue-600 text-sm" onClick={() => { setShares(null); setInSplit(people.map((p) => p.id)); }}>Select all</button>
-          <button className="text-blue-600 text-sm" onClick={() => { setShares(null); setInSplit([]); }}>Clear</button>
+          <button className="link text-sm" onClick={() => { setShares(null); setInSplit(people.map((p) => p.id)); }}>Select all</button>
+          <button className="link text-sm" onClick={() => { setShares(null); setInSplit([]); }}>Clear</button>
         </div>
         <div className="grid grid-cols-2 gap-1">
           {people.map((p) => (
@@ -90,11 +90,11 @@ export default function ExpenseForm({ people, initial, onSave, onCancel }: {
               <input className="input !mt-0 !w-28" type="number" value={shares[id]} onChange={(e) => setShares((s) => ({ ...s!, [id]: e.target.value }))} />
             </div>
           ))}
-          {diff(sum(shareLines), total) && <p className="text-amber-600 text-sm mt-1">Shares total {sum(shareLines)} but expense is {total} (difference {(total - sum(shareLines)).toFixed(2)})</p>}
+          {diff(sum(shareLines), total) && <p className="neg text-sm mt-1">Shares total {sum(shareLines)} but expense is {total} (difference {(total - sum(shareLines)).toFixed(2)})</p>}
           <button className="btn mt-3" onClick={save}>Save expense</button>
         </div>
       )}
-      {err && <p className="text-red-600 text-sm">{err}</p>}
+      {err && <p className="neg text-sm">{err}</p>}
       <button className="btn2" onClick={onCancel}>Cancel</button>
     </div>
   );

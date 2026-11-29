@@ -1,3 +1,4 @@
+import { currentAdmin } from "@/lib/auth";
 import { createSplit } from "@/lib/store";
 import { uid, type SplitData } from "@/lib/types";
 
@@ -11,6 +12,7 @@ export async function POST(req: Request) {
     people: names.slice(0, 50).map((n) => ({ id: uid(), name: n.slice(0, 50) })),
     expenses: [],
   };
-  const rec = await createSplit(data);
+  const admin = await currentAdmin();
+  const rec = await createSplit(data, admin?.id ?? null);
   return Response.json({ id: rec.id, editToken: rec.editToken });
 }

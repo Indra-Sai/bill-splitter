@@ -28,9 +28,10 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto max-w-lg p-6">
-      <h1 className="text-3xl font-bold mb-1">Trip Bill Splitter</h1>
-      <p className="text-zinc-500 mb-6">Split expenses with friends. No payments, just clear numbers.</p>
+    <main className="mx-auto max-w-lg px-5 py-12">
+      <p className="text-xs font-semibold uppercase tracking-widest muted">Trip Bill Splitter</p>
+      <h1 className="mb-2 text-4xl font-bold tracking-tight">Split it fairly.</h1>
+      <p className="muted mb-8">Track who paid, who owes, and share one live link with the group. No payments, just clear numbers.</p>
       <div className="space-y-4 card">
         <label className="block">Trip / party name
           <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder="Goa 2026" />
@@ -42,7 +43,7 @@ export default function Home() {
           <input key={i} className="input" placeholder={`Person ${i + 1}`} value={n}
             onChange={(e) => setNames((p) => p.map((x, j) => (j === i ? e.target.value : x)))} />
         ))}
-        {err && <p className="text-red-600 text-sm">{err}</p>}
+        {err && <p className="neg text-sm">{err}</p>}
         <button className="btn w-full" disabled={busy} onClick={create}>{busy ? "Creating…" : "Create split"}</button>
       </div>
     </main>
